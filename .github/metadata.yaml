@@ -1,7 +1,0 @@
-# .github/metadata.yaml
-description: "Shared root namespace for the documents of LinkedIn."
-homepage: "https://rule.codes"
-readme:
-  family: E
-embedded-target: LinkedIn
-class: standard
