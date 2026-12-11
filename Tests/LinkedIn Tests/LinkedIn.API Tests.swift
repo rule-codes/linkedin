@@ -252,6 +252,26 @@ extension LinkedIn.API.Test.Integration {
     }
 
     @Test
+    func `a page of posts reads a post whose content has no media as a post with no video`() async throws {
+        let linkedin = LinkedIn.API { _ in
+            var response = HTTP.Router.Response(status: .ok)
+            response.content = bytes(
+                #"{"elements":["#
+                    + #"{"id":"urn:li:share:1","content":{"article":{"source":"https://rule.law/a","title":"A"}},"createdAt":1},"#
+                    + #"{"id":"urn:li:share:2","content":{},"createdAt":2},"#
+                    + #"{"id":"urn:li:share:3","content":{"media":{"id":"urn:li:video:V"}},"createdAt":3}"#
+                    + #"]}"#
+            )
+            return response
+        }
+
+        let posts = try await linkedin.posts.list(.init(author: "urn:li:organization:12")).elements
+
+        #expect(posts.map(\.id) == ["urn:li:share:1", "urn:li:share:2", "urn:li:share:3"])
+        #expect(posts.map(\.video) == [nil, nil, "urn:li:video:V"])
+    }
+
+    @Test
     func `a call sent through the answer equals the implementation called directly`() async {
         let linkedin = LinkedIn.API.holding(pages: [.invented(12)])
         let organizations = Interface.Path<LinkedIn.API, LinkedIn.API>.root.appending(LinkedIn.API.Structure.organizations.self)

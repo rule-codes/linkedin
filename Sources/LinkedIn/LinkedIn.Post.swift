@@ -20,7 +20,7 @@ extension LinkedIn {
 }
 
 extension LinkedIn.Post {
-    public var video: LinkedIn.Video.ID? { content?.media.id }
+    public var video: LinkedIn.Video.ID? { content?.media?.id }
 }
 
 extension LinkedIn.Post.ID {
