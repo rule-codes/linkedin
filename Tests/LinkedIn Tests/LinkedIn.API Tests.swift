@@ -6,8 +6,8 @@ import IETF_RFC_3986
 import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
-import Linkedin
-import Linkedin_Test_Support
+import LinkedIn
+import LinkedIn_Test_Support
 import MCP
 import MCP_Interface
 import Testing

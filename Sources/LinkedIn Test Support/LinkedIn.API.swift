@@ -1,7 +1,7 @@
 public import HTTP
 public import HTTP_Router
 import HTTP_Router_Interface
-public import Linkedin
+public import LinkedIn
 
 extension LinkedIn.API {
     public static func holding(

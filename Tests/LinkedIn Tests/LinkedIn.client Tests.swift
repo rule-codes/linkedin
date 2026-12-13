@@ -7,9 +7,9 @@
     import HTTP_Router_Interface
     import IETF_RFC_3986
     import IETF_RFC_9110
-    import Linkedin
-    import Linkedin_HTTP_Client
-    import Linkedin_Test_Support
+    import LinkedIn
+    import LinkedIn_HTTP_Client
+    import LinkedIn_Test_Support
     import Synchronization
     import Testing
 

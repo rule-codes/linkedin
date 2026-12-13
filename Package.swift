@@ -12,12 +12,12 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Linkedin", targets: ["Linkedin"]),
-        .library(name: "Linkedin HTTP Client", targets: ["Linkedin HTTP Client"]),
-        .library(name: "Linkedin Test Support", targets: ["Linkedin Test Support"]),
+        .library(name: "LinkedIn", targets: ["LinkedIn"]),
+        .library(name: "LinkedIn HTTP Client", targets: ["LinkedIn HTTP Client"]),
+        .library(name: "LinkedIn Test Support", targets: ["LinkedIn Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Linkedin HTTP Client: the two origins, the bearer token and the version headers over http-client")
+        .trait(name: "HTTPClient", description: "LinkedIn HTTP Client: the two origins, the bearer token and the version headers over http-client")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -38,7 +38,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Linkedin",
+            name: "LinkedIn",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
@@ -62,9 +62,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Linkedin HTTP Client",
+            name: "LinkedIn HTTP Client",
             dependencies: [
-                .target(name: "Linkedin"),
+                .target(name: "LinkedIn"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
@@ -74,18 +74,18 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Linkedin Test Support",
+            name: "LinkedIn Test Support",
             dependencies: [
-                .target(name: "Linkedin"),
+                .target(name: "LinkedIn"),
                 .product(name: "Interface Test Support", package: "interface"),
             ]
         ),
         .testTarget(
-            name: "Linkedin Tests",
+            name: "LinkedIn Tests",
             dependencies: [
-                .target(name: "Linkedin"),
-                .target(name: "Linkedin HTTP Client"),
-                .target(name: "Linkedin Test Support"),
+                .target(name: "LinkedIn"),
+                .target(name: "LinkedIn HTTP Client"),
+                .target(name: "LinkedIn Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),

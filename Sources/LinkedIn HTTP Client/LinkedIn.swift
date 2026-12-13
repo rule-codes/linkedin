@@ -4,7 +4,7 @@
     public import HTTP_Client
     public import IETF_RFC_3986
     public import IETF_RFC_9110
-    public import Linkedin
+    public import LinkedIn
 
     extension LinkedIn {
         public static func client(
