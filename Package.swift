@@ -12,12 +12,12 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "LinkedIn", targets: ["LinkedIn"]),
-        .library(name: "LinkedIn HTTP Client", targets: ["LinkedIn HTTP Client"]),
-        .library(name: "LinkedIn Test Support", targets: ["LinkedIn Test Support"]),
+        .library(name: "Linkedin", targets: ["Linkedin"]),
+        .library(name: "Linkedin HTTP Client", targets: ["Linkedin HTTP Client"]),
+        .library(name: "Linkedin Test Support", targets: ["Linkedin Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "LinkedIn HTTP Client: the two origins, the bearer token and the version headers over http-client")
+        .trait(name: "HTTPClient", description: "Linkedin HTTP Client: the two origins, the bearer token and the version headers over http-client")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -27,17 +27,18 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3986", "Macros"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3986"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/mcp", branch: "main", traits: ["Interface"]),
     ],
     targets: [
         .target(
-            name: "LinkedIn",
+            name: "Linkedin",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),
@@ -56,13 +57,14 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .target(
-            name: "LinkedIn HTTP Client",
+            name: "Linkedin HTTP Client",
             dependencies: [
-                .target(name: "LinkedIn"),
+                .target(name: "Linkedin"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
@@ -72,18 +74,18 @@ let package = Package(
             ]
         ),
         .target(
-            name: "LinkedIn Test Support",
+            name: "Linkedin Test Support",
             dependencies: [
-                .target(name: "LinkedIn"),
+                .target(name: "Linkedin"),
                 .product(name: "Interface Test Support", package: "interface"),
             ]
         ),
         .testTarget(
-            name: "LinkedIn Tests",
+            name: "Linkedin Tests",
             dependencies: [
-                .target(name: "LinkedIn"),
-                .target(name: "LinkedIn HTTP Client"),
-                .target(name: "LinkedIn Test Support"),
+                .target(name: "Linkedin"),
+                .target(name: "Linkedin HTTP Client"),
+                .target(name: "Linkedin Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "HTTP", package: "http-router"),

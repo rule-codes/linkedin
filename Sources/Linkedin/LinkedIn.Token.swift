@@ -9,13 +9,13 @@ extension LinkedIn {
         @Named("access_token")
         public var access: String
         @Named("expires_in")
-        public var lifetime: Int?
+        public var lifetime: Cardinal?
         @Named("refresh_token")
         public var refresh: String?
         @Named("refresh_token_expires_in")
-        public var ending: Int?
+        public var ending: Cardinal?
 
-        public init(access: String, lifetime: Int?, refresh: String?, ending: Int?) {
+        public init(access: String, lifetime: Cardinal?, refresh: String?, ending: Cardinal?) {
             self.access = access
             self.lifetime = lifetime
             self.refresh = refresh

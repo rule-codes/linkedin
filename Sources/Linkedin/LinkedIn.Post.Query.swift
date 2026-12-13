@@ -9,11 +9,11 @@ extension LinkedIn.Post {
     @Coded
     @frozen public struct Query: Form.Coded, JSON.Coded, Hashable, Sendable {
         public var author: LinkedIn.URN
-        public var count: Int
+        public var count: Cardinal
         @Named("sortBy")
         public var order: Order
 
-        public init(author: LinkedIn.URN, count: Int, order: Order) {
+        public init(author: LinkedIn.URN, count: Cardinal, order: Order) {
             self.author = author
             self.count = count
             self.order = order
@@ -22,7 +22,7 @@ extension LinkedIn.Post {
 }
 
 extension LinkedIn.Post.Query {
-    public init(author: LinkedIn.URN, count: Int = 20) {
+    public init(author: LinkedIn.URN, count: Cardinal = 20) {
         self.init(author: author, count: count, order: .created)
     }
 }

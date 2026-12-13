@@ -1,5 +1,5 @@
 import IETF_RFC_9110
-public import LinkedIn
+public import Linkedin
 
 extension LinkedIn.Organizations {
     public static func holding(_ pages: [LinkedIn.Organization]) -> Self {

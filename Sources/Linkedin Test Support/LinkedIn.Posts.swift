@@ -1,5 +1,5 @@
 import IETF_RFC_9110
-public import LinkedIn
+public import Linkedin
 
 extension LinkedIn.Posts {
     public static func holding(_ posts: [LinkedIn.Post]) -> Self {
@@ -18,11 +18,11 @@ extension LinkedIn.Posts {
 }
 
 extension LinkedIn.Post {
-    public static func invented(_ number: Int, video: LinkedIn.Video.ID?) -> Self {
+    public static func invented(_ number: Int64, video: LinkedIn.Video.ID?) -> Self {
         Self(
             id: LinkedIn.Post.ID(rawValue: "urn:li:share:\(number)"),
             content: video.map { LinkedIn.Post.Content(media: .init(id: $0)) },
-            created: 1_765_400_000_000 + Int64(number)
+            created: 1_765_400_000_000 + number
         )
     }
 }

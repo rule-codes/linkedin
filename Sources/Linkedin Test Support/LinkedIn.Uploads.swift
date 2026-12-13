@@ -1,7 +1,7 @@
 public import HTTP
 public import HTTP_Router
 import HTTP_Router_Interface
-public import LinkedIn
+public import Linkedin
 
 extension LinkedIn.Uploads {
     public static var holding: Self {

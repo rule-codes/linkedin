@@ -1,5 +1,5 @@
 import IETF_RFC_9110
-public import LinkedIn
+public import Linkedin
 
 extension LinkedIn.Tokens {
     public static func holding(_ credential: LinkedIn.Credential) -> Self {

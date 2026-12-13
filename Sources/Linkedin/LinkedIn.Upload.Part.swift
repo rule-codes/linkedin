@@ -8,11 +8,11 @@ extension LinkedIn.Upload {
         @Named("uploadUrl")
         public var address: IETF.RFC.`3986`.URI
         @Named("firstByte")
-        public var first: Int
+        public var first: Cardinal
         @Named("lastByte")
-        public var last: Int
+        public var last: Cardinal
 
-        public init(address: IETF.RFC.`3986`.URI, first: Int, last: Int) {
+        public init(address: IETF.RFC.`3986`.URI, first: Cardinal, last: Cardinal) {
             self.address = address
             self.first = first
             self.last = last

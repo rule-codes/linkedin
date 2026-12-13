@@ -8,12 +8,12 @@ extension LinkedIn.Error {
         public var code: String?
         public var message: String?
         @Named("serviceErrorCode")
-        public var service: Int?
+        public var service: Cardinal?
         public var error: String?
         @Named("error_description")
         public var explanation: String?
 
-        public init(code: String?, message: String?, service: Int?, error: String?, explanation: String?) {
+        public init(code: String?, message: String?, service: Cardinal?, error: String?, explanation: String?) {
             self.code = code
             self.message = message
             self.service = service

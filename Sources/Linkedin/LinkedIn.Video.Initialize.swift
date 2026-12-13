@@ -15,7 +15,7 @@ extension LinkedIn.Video {
 }
 
 extension LinkedIn.Video.Initialize {
-    public init(owner: LinkedIn.URN, size: Int) {
+    public init(owner: LinkedIn.URN, size: Cardinal) {
         self.init(request: Request(owner: owner, size: size, captions: false, thumbnail: false))
     }
 }
