@@ -21,6 +21,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
+        .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "Either", "Form", "JSON"]),
         .package(
             url: "https://github.com/rule-codes/http-client",
@@ -41,7 +42,7 @@ let package = Package(
             name: "LinkedIn",
             dependencies: [
                 .product(name: "Interface", package: "interface"),
-                .product(name: "HTTP", package: "http-router"),
+                .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Form", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -66,7 +67,7 @@ let package = Package(
             dependencies: [
                 .target(name: "LinkedIn"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "HTTP", package: "http-router"),
+                .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "HTTP Client Interface", package: "http-client"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
@@ -88,7 +89,7 @@ let package = Package(
                 .target(name: "LinkedIn Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
-                .product(name: "HTTP", package: "http-router"),
+                .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
